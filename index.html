@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>H & H FEETS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #faf7f2;
+            color: #2b1b12;
+            padding-bottom: 2rem;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR - FIXED FOR MOBILE */
+        .navbar {
+            background-color: #fff9f0;
+            padding: 0.8rem 3%;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 3px solid #5a3e2b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .logo {
+            width: 100%;
+            text-align: center;
+            padding: 0.3rem 0;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            color: #3e2b1c;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            word-break: break-word;
+        }
+
+        /* LINKS BAR - SEPARATE LINE */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            width: 100%;
+            padding: 0.5rem 0;
+            border-top: 1px solid #d9c3b0;
+            margin-top: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3e2b1c;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0.3rem 0.8rem;
+        }
+
+        .nav-links a:hover {
+            color: #8b5a3a;
+        }
+
+        .cart-icon {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #5a3e2b;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-left: 0.3rem;
+        }
+
+        .cart-icon span {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        #cart-count {
+            background: #d9b89c;
+            color: #2b1b12;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 1rem auto;
+            padding: 0 3%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: #efe5db;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #5a3e2b;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2b1b12;
+            word-break: break-word;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2b1b12;
+            margin-bottom: 1.2rem;
+            border-bottom: 4px solid #5a3e2b;
+            padding-bottom: 0.5rem;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        /* SHOE GRID - 1 COLUMN ON MOBILE */
+        .shoe-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        /* 2 COLUMNS ON TABLET */
+        @media (min-width: 600px) {
+            .shoe-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 3 COLUMNS ON DESKTOP */
+        @media (min-width: 992px) {
+            .shoe-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .navbar {
+                padding: 1rem 5%;
+            }
+        }
+
+        /* SHOE CARD */
+        .shoe-card {
+            background: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(58, 37, 23, 0.1);
+            border: 2px solid #5a3e2b;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* IMAGE CONTAINER */
+        .shoe-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #5a3e2b;
+            display: block;
+        }
+
+        .shoe-info {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .shoe-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #2b1b12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-weight: 800;
+            color: white;
+            background: #5a3e2b;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        .desc {
+            margin: 0.5rem 0 1rem;
+            color: #2b1b12;
+            font-weight: 500;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .btn {
+            border: none;
+            background: #d9c3b0;
+            padding: 0.6rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: 1px solid #5a3e2b;
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #5a3e2b;
+            color: white;
+            border: 1px solid #2b1b12;
+        }
+
+        /* CART SIDEBAR */
+        .cart-sidebar {
+            background: #faf7f2;
+            border-left: 4px solid #5a3e2b;
+            padding: 1.5rem;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 90%;
+            max-width: 350px;
+            height: 100vh;
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #5a3e2b;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-header h2 {
+            font-weight: 800;
+            color: #2b1b12;
+            font-size: 1.5rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: #5a3e2b;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            background: #fff9f0;
+            padding: 0.8rem;
+            border-radius: 16px;
+            border: 1px solid #5a3e2b;
+        }
+
+        .cart-item-img {
+            width: 50px;
+            height: 50px;
+            background: #d9c3b0;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 800;
+            color: #2b1b12;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .remove-item {
+            color: #5a3e2b;
+            font-size: 0.75rem;
+            background: none;
+            border: none;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 0.3rem;
+            font-weight: 600;
+        }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border-top: 3px solid #5a3e2b;
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 1.2rem;
+            background: #5a3e2b;
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: 2px solid #2b1b12;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #5a3e2b;
+            margin-top: 2rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        /* FIX FOR VERY SMALL PHONES */
+        @media (max-width: 380px) {
+            .logo h1 {
+                font-size: 1.6rem;
+            }
+            
+            .nav-links {
+                gap: 0.8rem;
+            }
+            
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 0.2rem 0.5rem;
+            }
+            
+            .cart-icon {
+                padding: 0.2rem 0.6rem;
+            }
+            
+            .shoe-name {
+                font-size: 1.1rem;
+            }
+            
+            .price {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <h1>H $ H FEETS</h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="contact.html">CONTACT</a>
+            <div class="cart-icon" id="cart-icon">
+                <span>🛒</span>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <p>PEACE IN EVERY STEP</p>
+        </div>
+        <h2 class="section-title">OUR COLLECTION</h2>
+        <div class="shoe-grid" id="shoe-grid"></div>
+        <div class="footer-note">✦ FREE SHIPPING ON ALL ORDERS ✦</div>
+    </div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>YOUR CART</h2>
+            <button class="close-cart" id="close-cart">×</button>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            <span>TOTAL:</span>
+            <span id="cart-total">0 UGX</span>
+        </div>
+        <button class="checkout-btn" onclick="alert('CHECKOUT WOULD HAPPEN HERE!')">CHECKOUT</button>
+    </div>
+
+    <script>
+        const shoes = [
+            { name: "CRIS CROSS", price: 65000, desc: "BUTTERY SOFT SHOE" },
+            { name: "DOUBLE BUCKLE SANDLES", price: 45000, desc: "BROWN LOAFER" },
+            { name: "DOUBLE STRAP SANDLES", price: 45000, desc: "STRAPPY AND FLAT" },
+            { name: "LOFFERS", price: 50000, desc: "ELEGANT HEELS" },
+            { name: "MESH LOAFER", price: 50000, desc: "CLASSIC SNEAKER" },
+            { name: "SAMBAS", price: 55000, desc: "COZY SLIPPER" },
+            { name: "SLING BACK SHOES", price: 45000, desc: "PREMIUM LEATHER" },
+            { name: "SLIP ON MULES", price: 45000, desc: "SUMMER SANDAL" },
+            { name: "STRAPPY FLATS", price: 45000, desc: "ANKLE BOOT" },
+            { name: "TOE RING FLAT SANDLES", price: 45000, desc: "ESPADRILLE" }
+        ];
+
+        let cart = [];
+
+        function renderShoes() {
+            let html = '';
+            for (let i = 0; i < shoes.length; i++) {
+                html += `
+                    <div class="shoe-card">
+                        <img src="IMAGES/${shoes[i].name}.jpeg" alt="${shoes[i].name}" onerror="this.src='https://via.placeholder.com/300x200/5a3e2b/ffffff?text=SHOE'">
+                        <div class="shoe-info">
+                            <div class="shoe-name">
+                                ${shoes[i].name}
+                                <span class="price">${shoes[i].price} UGX</span>
+                            </div>
+                            <div class="desc">${shoes[i].desc}</div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" onclick="addToCart(${i})">SHOP NOW</button>
+                                <button class="btn" onclick="addToCart(${i})">ADD TO CART</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('shoe-grid').innerHTML = html;
+        }
+
+        function addToCart(index) {
+            cart.push(shoes[index]);
+            updateCart();
+            alert(`${shoes[index].name} ADDED TO CART!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').textContent = cart.length;
+            
+            if (cart.length === 0) {
+                document.getElementById('cart-items').innerHTML = '<p style="text-align:center; padding:2rem; color:#5a3e2b;">YOUR CART IS EMPTY</p>';
+                document.getElementById('cart-total').textContent = '0 UGX';
+            } else {
+                let itemsHtml = '';
+                let total = 0;
+                for (let i = 0; i < cart.length; i++) {
+                    total += cart[i].price;
+                    itemsHtml += `
+                        <div class="cart-item">
+                            <div class="cart-item-img"></div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${cart[i].name}</div>
+                                <div>${cart[i].price} UGX</div>
+                                <button class="remove-item" onclick="removeFromCart(${i})">REMOVE</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                document.getElementById('cart-items').innerHTML = itemsHtml;
+                document.getElementById('cart-total').textContent = total + ' UGX';
+            }
+        }
+
+        document.getElementById('cart-icon').addEventListener('click', () => {
+            document.getElementById('cart-sidebar').classList.add('open');
+        });
+
+        document.getElementById('close-cart').addEventListener('click', () => {
+            document.getElementById('cart-sidebar').classList.remove('open');
+        });
+
+        renderShoes();
+        updateCart();
+    </script>
+</body>
+</html>
+
+
